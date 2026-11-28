@@ -183,7 +183,7 @@ export function Hero({ ready }: { ready: boolean }) {
             />
             {/* Accent glow overlay */}
             <div
-              className="absolute inset-0 bg-gradient-to-t from-bg/60 via-transparent to-transparent"
+              className="absolute inset-0 bg-gradient-to-t from-bg/20 via-transparent to-transparent"
               aria-hidden
             />
             
