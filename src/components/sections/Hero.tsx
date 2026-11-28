@@ -146,7 +146,7 @@ export function Hero({ ready }: { ready: boolean }) {
         <div
           ref={visualRef}
           data-hero-visual
-          className="relative order-1 mx-auto w-[240px] sm:w-[280px] md:order-2 md:mr-6 md:w-[320px] lg:mr-12 lg:w-[380px]"
+          className="relative order-1 mx-auto w-[220px] sm:w-[260px] md:order-2 md:mr-6 md:w-[300px] lg:mr-12 lg:w-[360px]"
           style={{ perspective: '1200px' }}
         >
           {/* 3D sphere behind */}
@@ -159,7 +159,7 @@ export function Hero({ ready }: { ready: boolean }) {
           {/* Rotating dashed orbit ring */}
           <div
             data-hero-orbit
-            className="absolute -inset-6 z-10 rounded-full border border-dashed border-accent/25"
+            className="absolute -inset-4 z-10 rounded-full border border-dashed border-accent/25"
             aria-hidden
           >
             <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-accent shadow-[0_0_12px_rgba(45,212,191,0.9)]" />
@@ -168,12 +168,10 @@ export function Hero({ ready }: { ready: boolean }) {
           {/* Modern portrait frame with dynamic shape */}
           <div
             data-hero-portrait
-            className="relative z-20 aspect-square overflow-hidden rounded-[2.5rem] border-2 border-accent/30 shadow-[0_0_80px_-20px_rgba(45,212,191,0.5),0_20px_60px_-20px_rgba(0,0,0,0.6)] backdrop-blur-sm"
+            className="relative z-20 aspect-[4/5] overflow-hidden rounded-t-[999px] border border-line-strong shadow-[0_40px_120px_-40px_rgba(45,212,191,0.35)]"
             role="img"
             aria-label="Portrait of Abraham Gebeyehu"
-            style={{
-              clipPath: 'polygon(0% 0%, 100% 0%, 100% 85%, 85% 100%, 15% 100%, 0% 85%)',
-            }}
+            style={{ borderBottomLeftRadius: '2rem', borderBottomRightRadius: '2rem' }}
           >
             <img
               src="/avatar.png"
@@ -181,20 +179,15 @@ export function Hero({ ready }: { ready: boolean }) {
               width="700"
               height="700"
               fetchPriority="high"
-              className="h-full w-full scale-110 object-cover object-center"
+              className="h-full w-full object-cover"
             />
             {/* Accent glow overlay */}
             <div
-              className="absolute inset-0 bg-gradient-to-br from-accent/20 via-transparent to-bg/40 mix-blend-overlay"
+              className="absolute inset-0 bg-gradient-to-t from-bg/60 via-transparent to-transparent"
               aria-hidden
             />
-            {/* Bottom edge highlight */}
-            <div
-              className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-accent/10 via-accent/5 to-transparent"
-              aria-hidden
-            />
-          </div>
-        </div>
+            
+       </div></div>
       </div>
 
       <ScrollIndicator className="absolute bottom-8 left-1/2 -translate-x-1/2 md:left-10 md:right-auto md:translate-x-0" />
