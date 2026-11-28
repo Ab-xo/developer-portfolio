@@ -1,4 +1,4 @@
-import { lazy, Suspense, useRef } from 'react'
+﻿import { lazy, Suspense, useRef } from 'react'
 import { gsap } from '../../lib/gsap'
 import { useIsomorphicLayoutEffect } from '../../hooks/useIsomorphicLayoutEffect'
 import { site } from '../../data/site'
@@ -10,8 +10,8 @@ const HeroScene = lazy(() =>
 )
 
 // Hero: full viewport. Split-text headline reveal, marquee tagline, and a
-// creative portrait treatment: arched frame, rotating orbit ring, floating
-// achievement badges, 3D sphere behind, mouse parallax and scroll parallax.
+// creative portrait treatment with rotating orbit ring, 3D sphere behind,
+// mouse parallax and scroll parallax.
 export function Hero({ ready }: { ready: boolean }) {
   const rootRef = useRef<HTMLElement>(null)
   const visualRef = useRef<HTMLDivElement>(null)
@@ -29,12 +29,10 @@ export function Hero({ ready }: { ready: boolean }) {
         gsap.set(lines, { yPercent: 120 })
         gsap.set('[data-hero-visual]', { autoAlpha: 0, scale: 0.8, y: 40 })
         gsap.set('[data-hero-fade]', { autoAlpha: 0, y: 24 })
-        gsap.set('[data-hero-badge]', { autoAlpha: 0, scale: 0.6 })
 
         const tl = gsap.timeline({ defaults: { ease: 'expo.out' } })
         tl.to('[data-hero-visual]', { autoAlpha: 1, scale: 1, y: 0, duration: 1.5 })
           .to(lines, { yPercent: 0, duration: 1.1, stagger: 0.1 }, '-=1.1')
-          .to('[data-hero-badge]', { autoAlpha: 1, scale: 1, duration: 0.8, stagger: 0.15 }, '-=0.7')
           .to('[data-hero-fade]', { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.1 }, '-=0.6')
 
         // Rotating orbit ring around the portrait.
@@ -43,17 +41,6 @@ export function Hero({ ready }: { ready: boolean }) {
           duration: 40,
           repeat: -1,
           ease: 'none',
-        })
-
-        // Floating badges: gentle independent bobbing.
-        gsap.utils.toArray<HTMLElement>('[data-hero-badge]').forEach((badge, i) => {
-          gsap.to(badge, {
-            y: i % 2 === 0 ? -8 : 8,
-            duration: 2.6 + i * 0.4,
-            repeat: -1,
-            yoyo: true,
-            ease: 'sine.inOut',
-          })
         })
 
         // Portrait breathe: subtle scale loop.
@@ -155,12 +142,12 @@ export function Hero({ ready }: { ready: boolean }) {
           </div>
         </div>
 
-        {/* Right: arched portrait with orbit ring + floating badges */}
+        {/* Right: portrait with orbit ring and 3D sphere */}
         <div
           ref={visualRef}
           data-hero-visual
-          className="relative order-1 mx-auto w-[220px] sm:w-[260px] md:order-2 md:mr-6 md:w-[300px] lg:mr-12 lg:w-[360px]"
-          style={{ perspective: '1000px' }}
+          className="relative order-1 mx-auto w-[240px] sm:w-[280px] md:order-2 md:mr-6 md:w-[320px] lg:mr-12 lg:w-[380px]"
+          style={{ perspective: '1200px' }}
         >
           {/* 3D sphere behind */}
           <div className="absolute -inset-16 z-0" aria-hidden>
@@ -172,18 +159,21 @@ export function Hero({ ready }: { ready: boolean }) {
           {/* Rotating dashed orbit ring */}
           <div
             data-hero-orbit
-            className="absolute -inset-4 z-10 rounded-full border border-dashed border-accent/25"
+            className="absolute -inset-6 z-10 rounded-full border border-dashed border-accent/25"
             aria-hidden
           >
             <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-accent shadow-[0_0_12px_rgba(45,212,191,0.9)]" />
           </div>
 
-          {/* Arched portrait frame */}
+          {/* Modern portrait frame with dynamic shape */}
           <div
             data-hero-portrait
-            className="relative z-20 aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-3xl border border-line-strong shadow-[0_40px_120px_-40px_rgba(45,212,191,0.35)]"
+            className="relative z-20 aspect-square overflow-hidden rounded-[2.5rem] border-2 border-accent/30 shadow-[0_0_80px_-20px_rgba(45,212,191,0.5),0_20px_60px_-20px_rgba(0,0,0,0.6)] backdrop-blur-sm"
             role="img"
             aria-label="Portrait of Abraham Gebeyehu"
+            style={{
+              clipPath: 'polygon(0% 0%, 100% 0%, 100% 85%, 85% 100%, 15% 100%, 0% 85%)',
+            }}
           >
             <img
               src="/avatar.png"
@@ -191,33 +181,18 @@ export function Hero({ ready }: { ready: boolean }) {
               width="700"
               height="700"
               fetchPriority="high"
-              className="h-full w-full object-cover"
+              className="h-full w-full scale-110 object-cover object-center"
             />
-            {/* Subtle gradient tint to blend with background */}
+            {/* Accent glow overlay */}
             <div
-              className="absolute inset-0 bg-gradient-to-t from-bg/60 via-transparent to-transparent"
+              className="absolute inset-0 bg-gradient-to-br from-accent/20 via-transparent to-bg/40 mix-blend-overlay"
               aria-hidden
             />
-          </div>
-
-          {/* Floating achievement badges */}
-          <div
-            data-hero-badge
-            className="glass absolute -left-6 top-[22%] z-30 flex items-center gap-2 rounded-2xl px-3.5 py-2.5 md:-left-10"
-          >
-            <span className="font-display text-xl font-semibold text-accent tabular-nums">3.87</span>
-            <span className="mono-label text-[8px] leading-tight">CGPA<br />/ 4.00</span>
-          </div>
-
-          <div
-            data-hero-badge
-            className="glass absolute -right-4 bottom-[18%] z-30 flex items-center gap-2 rounded-2xl px-3.5 py-2.5 md:-right-8"
-          >
-            <span className="relative flex h-2 w-2" aria-hidden>
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-            </span>
-            <span className="mono-label text-[8px] leading-tight">Hackathon<br />Top 3</span>
+            {/* Bottom edge highlight */}
+            <div
+              className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-accent/10 via-accent/5 to-transparent"
+              aria-hidden
+            />
           </div>
         </div>
       </div>
