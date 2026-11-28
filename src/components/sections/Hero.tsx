@@ -178,7 +178,7 @@ export function Hero({ ready }: { ready: boolean }) {
               width="700"
               height="700"
               fetchPriority="high"
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover object-top"
             />
             
             
