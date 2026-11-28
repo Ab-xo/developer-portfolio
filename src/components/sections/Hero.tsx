@@ -168,10 +168,9 @@ export function Hero({ ready }: { ready: boolean }) {
           {/* Modern portrait frame with dynamic shape */}
           <div
             data-hero-portrait
-            className="relative z-20 aspect-[4/5] overflow-hidden rounded-t-[999px] border border-line-strong shadow-[0_40px_120px_-40px_rgba(45,212,191,0.35)]"
+            className="relative z-20 aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[2rem] border border-line-strong shadow-[0_40px_120px_-40px_rgba(45,212,191,0.35)]"
             role="img"
             aria-label="Portrait of Abraham Gebeyehu"
-            style={{ borderBottomLeftRadius: '2rem', borderBottomRightRadius: '2rem' }}
           >
             <img
               src="/avatar.png"
@@ -181,11 +180,7 @@ export function Hero({ ready }: { ready: boolean }) {
               fetchPriority="high"
               className="h-full w-full object-cover"
             />
-            {/* Accent glow overlay */}
-            <div
-              className="absolute inset-0 bg-gradient-to-t from-bg/20 via-transparent to-transparent"
-              aria-hidden
-            />
+            
             
        </div></div>
       </div>
