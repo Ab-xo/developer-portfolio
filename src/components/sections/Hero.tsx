@@ -168,7 +168,7 @@ export function Hero({ ready }: { ready: boolean }) {
           {/* Modern portrait frame with dynamic shape */}
           <div
             data-hero-portrait
-            className="relative z-20 aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[2rem] border border-line-strong shadow-[0_40px_120px_-40px_rgba(45,212,191,0.35)]"
+            className="relative z-20 aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[2rem] border border-line-strong bg-bg shadow-[0_40px_120px_-40px_rgba(45,212,191,0.35)]"
             role="img"
             aria-label="Portrait of Abraham Gebeyehu"
           >
